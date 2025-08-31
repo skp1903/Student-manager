@@ -1,0 +1,17 @@
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><title>Update</title><link rel="stylesheet" href="/static/style.css"></head>
+<body>
+  <div class="wrap">
+    <a href="/view">← Back</a>
+    <h1>Update Student</h1>
+    <form method="post" class="card">
+      <input name="usn" placeholder="USN" value="{{ student['usn'] }}" required>
+      <input name="name" placeholder="Name" value="{{ student['name'] }}" required>
+      <input name="age" type="number" placeholder="Age" value="{{ student['age'] }}" required>
+      <input name="course" placeholder="Course" value="{{ student['course'] }}" required>
+      <button type="submit" class="primary">Save</button>
+    </form>
+  </div>
+</body>
+</html>

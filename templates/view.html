@@ -1,0 +1,28 @@
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><title>Students</title><link rel="stylesheet" href="/static/style.css"></head>
+<body>
+  <div class="wrap">
+    <a href="/dashboard">← Back</a>
+    <h1>All Students</h1>
+    <table class="styled">
+      <tr><th>ID</th><th>USN</th><th>Name</th><th>Age</th><th>Course</th><th>Actions</th></tr>
+      {% for s in students %}
+      <tr>
+        <td>{{ s['id'] }}</td>
+        <td>{{ s['usn'] }}</td>
+        <td>{{ s['name'] }}</td>
+        <td>{{ s['age'] }}</td>
+        <td>{{ s['course'] }}</td>
+        <td>
+          <a href="/update/{{ s['id'] }}">Edit</a>
+          <form method="post" action="/delete/{{ s['id'] }}" style="display:inline">
+            <button type="submit" onclick="return confirm('Delete?')">Delete</button>
+          </form>
+        </td>
+      </tr>
+      {% endfor %}
+    </table>
+  </div>
+</body>
+</html>

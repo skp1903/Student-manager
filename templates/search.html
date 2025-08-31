@@ -1,0 +1,22 @@
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><title>Search Results</title><link rel="stylesheet" href="/static/style.css"></head>
+<body>
+  <div class="wrap">
+    <a href="/dashboard">← Back</a>
+    <h1>Search Results</h1>
+    {% if students %}
+      <table class="styled">
+        <tr><th>ID</th><th>USN</th><th>Name</th><th>Age</th><th>Course</th></tr>
+        {% for s in students %}
+        <tr>
+          <td>{{ s['id'] }}</td><td>{{ s['usn'] }}</td><td>{{ s['name'] }}</td><td>{{ s['age'] }}</td><td>{{ s['course'] }}</td>
+        </tr>
+        {% endfor %}
+      </table>
+    {% else %}
+      <p>No results.</p>
+    {% endif %}
+  </div>
+</body>
+</html>

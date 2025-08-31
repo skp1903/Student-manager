@@ -1,0 +1,62 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Dashboard - Student Manager</title>
+  <link rel="stylesheet" href="/static/style.css">
+  <script src="/static/modal.js" defer></script>
+</head>
+<body>
+  <div class="bg-anim small"></div>
+  <div class="overlay"></div>
+  <div class="center-box small">
+    <h1>Welcome, {{ user }}</h1>
+    <div class="card">
+      <p>Choose an action</p>
+      <div class="actions">
+        <button id="addBtn" class="primary">Add Account</button>
+        <button id="searchBtn" class="secondary">Search Account</button>
+        <a href="/view" class="link">View All Students</a>
+        <a href="/logout" class="link danger">Logout</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Add Modal -->
+  <div id="addModal" class="modal" aria-hidden="true">
+    <div class="modal-content">
+      <button class="close" data-close>×</button>
+      <h2>Add Student</h2>
+      <form action="/add" method="post">
+        <input name="usn" placeholder="USN" required>
+        <input name="name" placeholder="Name" required>
+        <input name="age" type="number" placeholder="Age" required>
+        <input name="course" placeholder="Course" required>
+        <button type="submit" class="primary">Save</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Search Modal -->
+  <div id="searchModal" class="modal" aria-hidden="true">
+    <div class="modal-content">
+      <button class="close" data-close>×</button>
+      <h2>Search Student</h2>
+      <form action="/search" method="post">
+        <input name="query" placeholder="Name or USN" required>
+        <button type="submit" class="secondary">Search</button>
+      </form>
+    </div>
+  </div>
+
+  {% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+      <div class="messages bottom">
+      {% for cat, msg in messages %}
+        <div class="msg {{ cat }}">{{ msg }}</div>
+      {% endfor %}
+      </div>
+    {% endif %}
+  {% endwith %}
+</body>
+</html>
